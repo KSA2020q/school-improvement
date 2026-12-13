@@ -8,10 +8,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <style>
 :root{
-  --c:#1e3a8a;
-  --c-dark:#172554;
-  --g:#0f766e;
-  --bg:#f4f7fb;
+  --royal:#1e3a8a;
+  --royal-dark:#0f1f4b;
+  --gold:#c59b27;
+  --gold-soft:#fef9e7;
+  --emerald:#0f766e;
+  --emerald-soft:#f0fdfa;
+  --offwhite:#f8fafc;
   --card:#ffffff;
   --bd:#cbd5e1;
   --mut:#64748b;
@@ -21,18 +24,19 @@
 body{
   margin:0;
   font-family:"Segoe UI",Tahoma,Arial,sans-serif;
-  background:var(--bg);
+  background:var(--offwhite);
   color:var(--txt);
   line-height:1.7;
 }
 header{
-  background:linear-gradient(135deg,var(--c-dark),var(--c));
+  background:linear-gradient(135deg,var(--royal-dark),var(--royal));
   color:#fff;
-  padding:16px 18px;
-  border-bottom:3px solid #eab308;
+  padding:16px 20px;
+  border-bottom:4px solid var(--gold);
 }
-header h1{margin:0;font-size:1.08rem;font-weight:700}
-header p{margin:4px 0 0;opacity:.9;font-size:.82rem}
+header h1{margin:0;font-size:1.12rem;font-weight:700;letter-spacing:.2px}
+header p{margin:4px 0 0;opacity:.92;font-size:.83rem}
+
 nav{
   display:flex;
   gap:6px;
@@ -47,7 +51,7 @@ nav{
 nav button{
   flex:none;
   border:1px solid var(--bd);
-  background:#f8fafc;
+  background:var(--offwhite);
   color:var(--txt);
   border-radius:20px;
   padding:6px 12px;
@@ -57,29 +61,45 @@ nav button{
   cursor:pointer;
   transition:.15s;
 }
-nav button:hover{border-color:var(--c);color:var(--c)}
-nav button.on{background:var(--c);color:#fff;border-color:var(--c)}
-main{padding:14px;max-width:1100px;margin:auto}
+nav button:hover{border-color:var(--royal);color:var(--royal)}
+nav button.on{background:var(--royal);color:#fff;border-color:var(--royal)}
+
+main{padding:14px;max-width:1120px;margin:auto}
 section{
   display:none;
   background:var(--card);
   border:1px solid var(--bd);
+  border-top:3px solid var(--royal);
   border-radius:12px;
   padding:18px;
   margin-bottom:14px;
-  box-shadow:0 1px 3px rgba(15,23,42,.04);
+  box-shadow:0 2px 6px rgba(15,31,75,.05);
 }
 section.on{display:block}
 h2{
-  font-size:1.04rem;
+  font-size:1.05rem;
   margin:0 0 12px;
-  color:var(--c);
+  color:var(--royal);
   border-bottom:1px solid #e2e8f0;
   padding-bottom:6px;
 }
-h3{font-size:.92rem;margin:16px 0 8px;color:var(--g)}
+h3{font-size:.93rem;margin:16px 0 8px;color:var(--emerald)}
+
+.guide-box{
+  background:linear-gradient(to left,var(--emerald-soft),#ffffff);
+  border:1px solid #99f6e4;
+  border-right:4px solid var(--emerald);
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:14px;
+  font-size:.84rem;
+}
+.guide-box strong{color:var(--emerald)}
+.guide-box ol{margin:6px 0 0;padding-right:18px}
+.guide-box li{margin-bottom:4px}
+
 .btn{
-  background:var(--c);
+  background:var(--royal);
   color:#fff;
   border:0;
   border-radius:8px;
@@ -92,10 +112,12 @@ h3{font-size:.92rem;margin:16px 0 8px;color:var(--g)}
   transition:.15s;
 }
 .btn:hover{filter:brightness(1.08)}
-.btn.alt{background:#fff;color:var(--c);border:1px solid var(--c)}
+.btn.alt{background:#fff;color:var(--royal);border:1px solid var(--royal)}
+.btn.em{background:var(--emerald);color:#fff}
 .btn.warn{background:#fff;color:#b91c1c;border:1px solid #fca5a5}
 .btn.sm{padding:4px 9px;font-size:.78rem}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+
 input,textarea,select{
   font:inherit;
   width:100%;
@@ -108,16 +130,18 @@ input,textarea,select{
 }
 input:focus,textarea:focus,select:focus{
   outline:none;
-  border-color:var(--c);
+  border-color:var(--royal);
   box-shadow:0 0 0 2px rgba(30,58,138,.12);
 }
 textarea{min-height:56px;resize:vertical}
+
 table{width:100%;border-collapse:collapse;font-size:.82rem;background:#fff}
 th,td{border:1px solid var(--bd);padding:6px 7px;text-align:right;vertical-align:top}
-th{background:#eef2ff;color:var(--c-dark);font-weight:700}
+th{background:#eef2ff;color:var(--royal-dark);font-weight:700}
 tbody tr:nth-child(even){background:#fafcff}
 .wrap{overflow-x:auto;border-radius:8px;border:1px solid #e2e8f0}
 #plan,#exec,#mon,#std{min-width:780px}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .grid label{display:flex;flex-direction:column;gap:4px;font-size:.83rem;font-weight:600;color:#334155}
 .drop{
@@ -127,12 +151,12 @@ tbody tr:nth-child(even){background:#fafcff}
   padding:16px;
   text-align:center;
   cursor:pointer;
-  background:#f8fafc;
+  background:var(--offwhite);
   font-size:.88rem;
   font-weight:600;
   transition:.15s;
 }
-.drop:hover{border-color:var(--c);background:#eff6ff}
+.drop:hover{border-color:var(--royal);background:#eff6ff}
 .tag{
   display:inline-block;
   padding:2px 9px;
@@ -144,8 +168,9 @@ tbody tr:nth-child(even){background:#fafcff}
 }
 .note{font-size:.82rem;color:var(--mut)}
 .insight{
-  background:#eff6ff;
-  border-right:4px solid var(--c);
+  background:var(--gold-soft);
+  border:1px solid #f3e2a7;
+  border-right:4px solid var(--gold);
   padding:9px 12px;
   border-radius:6px;
   margin:7px 0;
@@ -156,8 +181,22 @@ tbody tr:nth-child(even){background:#fafcff}
 .st-ok{color:#15803d;font-weight:700}
 .st-mid{color:#b45309;font-weight:700}
 .st-bad{color:#b91c1c;font-weight:700}
+
+.waqf-credit{
+  margin:18px auto 12px;
+  max-width:1120px;
+  padding:10px 16px;
+  text-align:center;
+  font-size:.84rem;
+  font-weight:700;
+  color:var(--royal-dark);
+  background:linear-gradient(90deg,var(--gold-soft),#fff,var(--gold-soft));
+  border:1px solid #e6cb7a;
+  border-radius:10px;
+}
+
 @media print{
-  nav,header,.noprint{display:none!important}
+  nav,header,.guide-box,.noprint,.waqf-credit{display:none!important}
   body{background:#fff}
   body *{visibility:hidden}
   #out,#out *{visibility:visible}
@@ -184,6 +223,14 @@ tbody tr:nth-child(even){background:#fafcff}
 <main>
 <section class="on">
   <h2>1. بيانات المدرسة</h2>
+  <div class="guide-box">
+    <strong>تعليمات استخدام القسم الأول:</strong>
+    <ol>
+      <li>ارفع ملف تقرير التقويم المدرسي (PDF) وبطاقة نافس (PDF أو صورة) ليتم استخراج البيانات تلقائياً، أو أدخل بيانات المدرسة يدوياً في الحقول أدناه.</li>
+      <li>تُحفظ بياناتك تلقائياً في متصفحك فقط (`localStorage`)؛ ويمكنك استخدام زر <strong>«مسح بيانات الجلسة»</strong> لبدء إدخال مدرسة جديدة.</li>
+      <li>بعد مراجعة البيانات الأساسية، اضغط <strong>«ابدأ التحليل»</strong> للانتقال إلى قسم التحليل والأولويات.</li>
+    </ol>
+  </div>
   <div class="grid" style="margin-bottom:10px">
     <label class="drop" for="fRep">📄 ارفع تقرير التقويم المدرسي (PDF)<br><span id="sRep" class="note">لم يُرفع بعد</span></label>
     <input type="file" id="fRep" accept="application/pdf,image/*" hidden>
@@ -210,6 +257,14 @@ tbody tr:nth-child(even){background:#fafcff}
 
 <section>
   <h2>2. التحليل والأولويات</h2>
+  <div class="guide-box">
+    <strong>تعليمات التحليل والأولويات:</strong>
+    <ol>
+      <li>أدخل درجات المجالات والمعايير الفرعية والمؤشرات أو راجع المستخرج منها، وستظهر المستويات والأولويات تلقائياً.</li>
+      <li>قاعدة الأولوية: أقل من 60 <strong>عالي</strong>، من 60 إلى أقل من 75 <strong>متوسط</strong>، من 75 إلى أقل من 90 <strong>منخفض</strong>، و90 فأكثر <strong>لا يوجد احتياج</strong>.</li>
+      <li>اضغط على زر <strong>«اعتماد التحليل»</strong> لفتح أقسام خطة التحسين والتنفيذ والمتابعة.</li>
+    </ol>
+  </div>
   <h3>المجالات (أدخل الدرجة من التقرير)</h3>
   <div class="wrap"><table id="dom"></table></div>
 
@@ -225,13 +280,20 @@ tbody tr:nth-child(even){background:#fafcff}
   <h3>القراءة التحليلية</h3>
   <div id="ins"></div>
   <div class="row">
-    <button class="btn" id="apBtn" onclick="approve()">اعتماد التحليل</button>
+    <button class="btn em" id="apBtn" onclick="approve()">اعتماد التحليل</button>
     <span id="apState"><span class="note">يُعتمد التحليل قبل إعداد الخطة</span></span>
   </div>
 </section>
 
 <section>
   <h2>3. تحليل بطاقة نافس</h2>
+  <div class="guide-box">
+    <strong>تعليمات تحليل نافس:</strong>
+    <ol>
+      <li>راجع أو أدخل المتوسط ونسبة الإتقان في مجالات القراءة والرياضيات والعلوم، بالإضافة إلى نسبة الإتقان في المجالات الثلاثة معاً.</li>
+      <li>تُحدد الأولوية تلقائياً بناءً على نسبة الإتقان (أقل من 20% عالي، أقل من 40% متوسط، 40% فأكثر منخفض).</li>
+    </ol>
+  </div>
   <div class="wrap"><table id="nafT"></table></div>
   <div class="grid" style="margin-top:10px">
     <label>نسبة الإتقان في المجالات الثلاثة معاً (٪)
@@ -244,7 +306,13 @@ tbody tr:nth-child(even){background:#fafcff}
 
 <section>
   <h2>4. خطة التحسين والتطوير (استمارة 1)</h2>
-  <p class="note">تُنشأ من المؤشرات والمجالات التي تقل عن مستوى التقدم، ثم تُكمل حقول الإجراءات والمسؤولية.</p>
+  <div class="guide-box">
+    <strong>تعليمات إعداد خطة التحسين:</strong>
+    <ol>
+      <li>اضغط <strong>«إنشاء الخطة من البيانات»</strong> لتوليد بنود التحسين تلقائياً من المؤشرات والمجالات دون مستوى التقدم (أو اضغط <strong>«+ إجراء»</strong> للإضافة اليدوية).</li>
+      <li>أكمل حقول المجال، وإجراءات التحسين، والأساليب، ومدة الإنجاز، والجهة المسؤولة؛ وستنتقل البيانات المرتبطة تلقائياً إلى استمارة التنفيذ.</li>
+    </ol>
+  </div>
   <div class="row">
     <button class="btn" onclick="genPlan()">إنشاء الخطة من البيانات</button>
     <button class="btn alt" onclick="addRow()">+ إجراء</button>
@@ -254,11 +322,25 @@ tbody tr:nth-child(even){background:#fafcff}
 
 <section>
   <h2>5. تنفيذ خطة التحسين (استمارة 2)</h2>
+  <div class="guide-box">
+    <strong>تعليمات توثيق التنفيذ:</strong>
+    <ol>
+      <li>دوّن وصفاً دقيقاً للإجراء المنفذ مع ذكر اليوم والتاريخ في حقل <strong>«الإجراء المنفذ»</strong> لكل بند.</li>
+      <li>تُعرض البيانات الأساسية للمجال والمعيار والأساليب والمسؤولية تلقائياً من استمارة خطة التحسين.</li>
+    </ol>
+  </div>
   <div class="wrap"><table id="exec"></table></div>
 </section>
 
 <section>
   <h2>6. متابعة مؤشرات الأداء وتقريرها</h2>
+  <div class="guide-box">
+    <strong>تعليمات متابعة المؤشرات:</strong>
+    <ol>
+      <li>اضغط <strong>«إنشاء المؤشرات من البيانات»</strong> لبناء جدول المؤشرات مع خط الأساس والمستهدف المقترح، ويمكنك تعديل المستهدف يدوياً.</li>
+      <li>أدخل قياسات الفصل الأول والفصل الثاني ونهاية العام ليُحسب التحقق وحالة المؤشر (تحقق / على المسار / متأخر) وتحديث تقرير المتابعة تلقائياً.</li>
+    </ol>
+  </div>
   <p class="note">نسبة التحقق = (القيمة الحالية − خط الأساس) ÷ (المستهدف − خط الأساس). تحقق عند 100% فأكثر، على المسار من 50%، متأخر أقل من 50%.</p>
   <div class="row"><button class="btn" onclick="genMon()">إنشاء المؤشرات من البيانات</button></div>
   <div class="wrap"><table id="mon"></table></div>
@@ -275,18 +357,27 @@ tbody tr:nth-child(even){background:#fafcff}
 
 <section>
   <h2>7. التوصيات والتصدير</h2>
+  <div class="guide-box">
+    <strong>تعليمات التوصيات والتصدير:</strong>
+    <ol>
+      <li>اكتب التوصيات والمقترحات الختامية في الحقل المخصص، ثم راجع المعاينة الكاملة أدناه.</li>
+      <li>اختر تصدير التحليل أو الخطة والمتابعة بصيغة Word (`.doc`)، أو استخدم <strong>«طباعة / حفظ PDF»</strong> لحفظ نسخة رسمية للطباعة أو المشاركة.</li>
+    </ol>
+  </div>
   <label style="display:flex;flex-direction:column;gap:5px;font-weight:600">
     التوصيات والمقترحات
     <textarea id="rec" oninput="saveState()"></textarea>
   </label>
   <div class="row noprint">
     <button class="btn" onclick="dl('a')">تحميل التحليل (Word)</button>
-    <button class="btn" onclick="dl('p')">تحميل الخطة والمتابعة (Word)</button>
+    <button class="btn em" onclick="dl('p')">تحميل الخطة والمتابعة (Word)</button>
     <button class="btn alt" onclick="window.print()">طباعة / حفظ PDF</button>
   </div>
   <div id="out" style="margin-top:14px"></div>
 </section>
 </main>
+
+<div class="waqf-credit">تم عمل هذا العمل لوجه الله من الاستاذ سمران الدوسري</div>
 
 <script>
 if (window.pdfjsLib && pdfjsLib.GlobalWorkerOptions) {
@@ -642,16 +733,17 @@ function buildHTML(part){
   const ex=`<h2>استمارة (٢): تنفيذ خطة التحسين</h2><table><tr><th>المجال</th><th>المعيار</th><th>الإجراء المنفذ</th><th>أساليب وطرق التحسين</th><th>المسؤولية</th></tr>${plan.map((r,i)=>`<tr><td>${esc(r.d)}</td><td>${esc(r.e)}</td><td>${esc(exec[i]||'')}</td><td>${esc(r.m)}</td><td>${esc(r.r)}</td></tr>`).join('')}</table>`;
   const mo=`<h2>متابعة مؤشرات الأداء</h2><table><tr><th>المؤشر</th><th>خط الأساس</th><th>المستهدف</th><th>الحالية</th><th>التحقق</th><th>الحالة</th><th>المسؤولية</th></tr>${MON.map(m=>{const l=latest(m),p=prog(m);return `<tr><td>${esc(m.n)}</td><td>${m.base}</td><td>${m.tgt}</td><td>${l??'—'}</td><td>${p==null?'—':p.toFixed(0)+'%'}</td><td>${stat(m).t}</td><td>${esc(m.resp)}</td></tr>`}).join('')}</table>${monReportHTML()}`;
   const rc=`<h2>التوصيات</h2><p>${esc($('rec').value||'—')}</p>`;
+  const ft=`<p style="margin-top:16px;text-align:center;font-weight:bold;color:#1e3a8a">تم عمل هذا العمل لوجه الله من الاستاذ سمران الدوسري</p>`;
   const sg=`<br><table><tr><th>مدير/ة المدرسة</th><th>التوقيع</th><th>مقدم/ة خدمات دعم التميز</th><th>التوقيع</th></tr><tr><td>${esc($('mgr').value)}</td><td></td><td>${esc($('sup').value)}</td><td></td></tr></table>`;
-  if(part==='a') return hd+an;
-  if(part==='p') return hd+pl+ex+mo+rc+sg;
-  return hd+an+pl+ex+mo+rc+sg;
+  if(part==='a') return hd+an+ft;
+  if(part==='p') return hd+pl+ex+mo+rc+sg+ft;
+  return hd+an+pl+ex+mo+rc+sg+ft;
 }
 
 function dl(part){
   const style='<style>body{font-family:Arial,Tahoma,sans-serif;direction:rtl;text-align:right;color:#1e293b}table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12pt}th,td{border:1px solid #94a3b8;padding:6px 8px;text-align:right;vertical-align:top}th{background:#e2e8f0}h2{color:#1e3a8a;margin-top:16px}</style>';
   const html=`<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">${style}</head><body dir="rtl">${buildHTML(part)}</body></html>`;
-  const b=new Blob(['\ufeff'+html],{type:'application/msword'});
+  const b=new Blob(['﻿'+html],{type:'application/msword'});
   const url=URL.createObjectURL(b);
   const a=document.createElement('a');
   a.href=url;
