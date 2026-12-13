@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>خطة التحسين ومتابعة المؤشرات</title>
+<title>خطة التحسين ومتابعة المؤشرات — متوسطة أوس بن ثابت</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <style>
@@ -34,7 +34,7 @@ header{
   padding:16px 20px;
   border-bottom:4px solid var(--gold);
 }
-header h1{margin:0;font-size:1.12rem;font-weight:700;letter-spacing:.2px}
+header h1{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:.2px}
 header p{margin:4px 0 0;opacity:.92;font-size:.83rem}
 
 nav{
@@ -64,7 +64,7 @@ nav button{
 nav button:hover{border-color:var(--royal);color:var(--royal)}
 nav button.on{background:var(--royal);color:#fff;border-color:var(--royal)}
 
-main{padding:14px;max-width:1120px;margin:auto}
+main{padding:14px;max-width:1160px;margin:auto}
 section{
   display:none;
   background:var(--card);
@@ -77,13 +77,13 @@ section{
 }
 section.on{display:block}
 h2{
-  font-size:1.05rem;
+  font-size:1.06rem;
   margin:0 0 12px;
   color:var(--royal);
   border-bottom:1px solid #e2e8f0;
   padding-bottom:6px;
 }
-h3{font-size:.93rem;margin:16px 0 8px;color:var(--emerald)}
+h3{font-size:.94rem;margin:16px 0 8px;color:var(--emerald)}
 
 .guide-box{
   background:linear-gradient(to left,var(--emerald-soft),#ffffff);
@@ -114,6 +114,7 @@ h3{font-size:.93rem;margin:16px 0 8px;color:var(--emerald)}
 .btn:hover{filter:brightness(1.08)}
 .btn.alt{background:#fff;color:var(--royal);border:1px solid var(--royal)}
 .btn.em{background:var(--emerald);color:#fff}
+.btn.gold{background:var(--gold);color:#fff}
 .btn.warn{background:#fff;color:#b91c1c;border:1px solid #fca5a5}
 .btn.sm{padding:4px 9px;font-size:.78rem}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -140,7 +141,7 @@ th,td{border:1px solid var(--bd);padding:6px 7px;text-align:right;vertical-align
 th{background:#eef2ff;color:var(--royal-dark);font-weight:700}
 tbody tr:nth-child(even){background:#fafcff}
 .wrap{overflow-x:auto;border-radius:8px;border:1px solid #e2e8f0}
-#plan,#exec,#mon,#std{min-width:780px}
+#plan,#exec,#mon,#std,#stds{min-width:780px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .grid label{display:flex;flex-direction:column;gap:4px;font-size:.83rem;font-weight:600;color:#334155}
@@ -184,7 +185,7 @@ tbody tr:nth-child(even){background:#fafcff}
 
 .waqf-credit{
   margin:18px auto 12px;
-  max-width:1120px;
+  max-width:1160px;
   padding:10px 16px;
   text-align:center;
   font-size:.84rem;
@@ -207,7 +208,7 @@ tbody tr:nth-child(even){background:#fafcff}
 <body>
 <header>
   <h1>خطة التحسين والتطوير ومتابعة المؤشرات</h1>
-  <p>البيانات تُستخرج من تقرير التقويم وبطاقة نافس أو تُدخل يدوياً وتُحفظ تلقائياً على هذا المتصفح</p>
+  <p>استخراج آلي متكامل لتقارير التقويم الذاتي (2026) وبطاقات نافس (2026) مع التحليل والخطط والمتابعة والتصدير والنسخ الاحتياطي</p>
 </header>
 
 <nav aria-label="أقسام النظام">
@@ -226,32 +227,35 @@ tbody tr:nth-child(even){background:#fafcff}
   <div class="guide-box">
     <strong>تعليمات استخدام القسم الأول:</strong>
     <ol>
-      <li>ارفع ملف تقرير التقويم المدرسي (PDF) وبطاقة نافس (PDF أو صورة) ليتم استخراج البيانات تلقائياً، أو أدخل بيانات المدرسة يدوياً في الحقول أدناه.</li>
-      <li>تُحفظ بياناتك تلقائياً في متصفحك فقط (`localStorage`)؛ ويمكنك استخدام زر <strong>«مسح بيانات الجلسة»</strong> لبدء إدخال مدرسة جديدة.</li>
+      <li>ارفع ملف تقرير التقويم المدرسي الذاتي (PDF) وبطاقة نافس (PDF أو صورة) ليتم استخراج بيانات المدرسة والمجالات والمعايير الفرعية والمؤشرات تلقائياً، أو أدخلها يدوياً في الحقول أدناه.</li>
+      <li>تُحفظ بياناتك تلقائياً في متصفحك (`localStorage`)، ويمكنك أيضاً <strong>«تصدير نسخة JSON»</strong> أو <strong>«استيراد نسخة JSON»</strong> لنقل العمل بين الأجهزة أو حفظ نسخة أرشيفية، أو الضغط على <strong>«مسح بيانات الجلسة»</strong> لبدء مدرسة جديدة.</li>
       <li>بعد مراجعة البيانات الأساسية، اضغط <strong>«ابدأ التحليل»</strong> للانتقال إلى قسم التحليل والأولويات.</li>
     </ol>
   </div>
   <div class="grid" style="margin-bottom:10px">
-    <label class="drop" for="fRep">📄 ارفع تقرير التقويم المدرسي (PDF)<br><span id="sRep" class="note">لم يُرفع بعد</span></label>
+    <label class="drop" for="fRep">📄 ارفع تقرير التقويم المدرسي - الذاتي (PDF)<br><span id="sRep" class="note">لم يُرفع بعد</span></label>
     <input type="file" id="fRep" accept="application/pdf,image/*" hidden>
-    <label class="drop" for="fNaf">📊 ارفع بطاقة نافس (PDF أو صورة)<br><span id="sNaf" class="note">لم يُرفع بعد</span></label>
+    <label class="drop" for="fNaf">📊 ارفع بطاقة نافس 2026 (PDF أو صورة)<br><span id="sNaf" class="note">لم يُرفع بعد</span></label>
     <input type="file" id="fNaf" accept="application/pdf,image/*" hidden>
   </div>
   <div class="row">
     <button class="btn" id="startBtn" onclick="go(1)">ابدأ التحليل</button>
+    <button class="btn alt" onclick="exportBackupJSON()">تصدير نسخة JSON</button>
+    <button class="btn alt" onclick="$('fJson').click()">استيراد نسخة JSON</button>
+    <input type="file" id="fJson" accept=".json,application/json" hidden onchange="importBackupJSON(event)">
     <button class="btn warn" onclick="resetStorage()">مسح بيانات الجلسة</button>
     <span id="saveBadge" class="note">✓ الحفظ التلقائي مفعّل</span>
   </div>
   <div id="rev" style="margin-top:10px"></div>
   <div class="grid" style="margin-top:14px">
-    <label>اسم المدرسة<input id="sch" placeholder="يُستخرج من التقرير أو يُدخل يدوياً" oninput="saveState()"></label>
-    <label>الرقم الوزاري<input id="num" placeholder="يُستخرج من التقرير أو يُدخل يدوياً" oninput="saveState()"></label>
-    <label>المرحلة / الجنس<input id="stg" oninput="saveState()"></label>
-    <label>الإدارة التعليمية<input id="edu" oninput="saveState()"></label>
+    <label>اسم المدرسة<input id="sch" placeholder="مثال: متوسطة أوس بن ثابت" oninput="saveState()"></label>
+    <label>الرقم الوزاري<input id="num" placeholder="مثال: S-10660" oninput="saveState()"></label>
+    <label>المرحلة / الجنس<input id="stg" placeholder="مثال: المرحلة المتوسطة - بنين" oninput="saveState()"></label>
+    <label>الإدارة التعليمية<input id="edu" placeholder="مثال: الإدارة العامة للتعليم بمنطقة الرياض" oninput="saveState()"></label>
     <label>عدد الطلاب<input id="stu" placeholder="يُستخرج من التقرير أو يُدخل يدوياً" oninput="saveState()"></label>
-    <label>الأداء العام<input id="ovr" placeholder="يُستخرج من التقرير أو يُدخل يدوياً" oninput="saveState()"></label>
-    <label>مدير/ة المدرسة<input id="mgr" oninput="saveState()"></label>
-    <label>مقدم/ة خدمات دعم التميز<input id="sup" oninput="saveState()"></label>
+    <label>الأداء العام<input id="ovr" placeholder="مثال: 77%" oninput="saveState()"></label>
+    <label>مدير/ة المدرسة<input id="mgr" placeholder="مثال: معيض بن عواض الشلوي" oninput="saveState()"></label>
+    <label>مقدم/ة خدمات دعم التميز<input id="sup" placeholder="اسم مقدم خدمات دعم التميز" oninput="saveState()"></label>
   </div>
 </section>
 
@@ -260,12 +264,12 @@ tbody tr:nth-child(even){background:#fafcff}
   <div class="guide-box">
     <strong>تعليمات التحليل والأولويات:</strong>
     <ol>
-      <li>أدخل درجات المجالات والمعايير الفرعية والمؤشرات أو راجع المستخرج منها، وستظهر المستويات والأولويات تلقائياً.</li>
+      <li>تُستخرج درجات المجالات الأربعة والمعايير الفرعية والمؤشرات تلقائياً من التقرير الذاتي، ويمكنك تعديلها أو الإضافة عليها يدوياً في أي وقت.</li>
       <li>قاعدة الأولوية: أقل من 60 <strong>عالي</strong>، من 60 إلى أقل من 75 <strong>متوسط</strong>، من 75 إلى أقل من 90 <strong>منخفض</strong>، و90 فأكثر <strong>لا يوجد احتياج</strong>.</li>
       <li>اضغط على زر <strong>«اعتماد التحليل»</strong> لفتح أقسام خطة التحسين والتنفيذ والمتابعة.</li>
     </ol>
   </div>
-  <h3>المجالات (أدخل الدرجة من التقرير)</h3>
+  <h3>المجالات (أدخل أو راجع الدرجة من 100)</h3>
   <div class="wrap"><table id="dom"></table></div>
 
   <h3>المعايير الفرعية</h3>
@@ -309,8 +313,8 @@ tbody tr:nth-child(even){background:#fafcff}
   <div class="guide-box">
     <strong>تعليمات إعداد خطة التحسين:</strong>
     <ol>
-      <li>اضغط <strong>«إنشاء الخطة من البيانات»</strong> لتوليد بنود التحسين تلقائياً من المؤشرات والمجالات دون مستوى التقدم (أو اضغط <strong>«+ إجراء»</strong> للإضافة اليدوية).</li>
-      <li>أكمل حقول المجال، وإجراءات التحسين، والأساليب، ومدة الإنجاز، والجهة المسؤولة؛ وستنتقل البيانات المرتبطة تلقائياً إلى استمارة التنفيذ.</li>
+      <li>اضغط <strong>«إنشاء الخطة من البيانات»</strong> لتوليد بنود التحسين تلقائياً من المؤشرات والمجالات ذات الاحتياج أو نافس (أو اضغط <strong>«+ إجراء»</strong> للإضافة اليدوية).</li>
+      <li>أكمل حقول المجال، والمعيار، وإجراءات التحسين، والأساليب، ومدة الإنجاز، والجهة المسؤولة؛ وستنتقل البيانات المرتبطة تلقائياً إلى استمارة التنفيذ.</li>
     </ol>
   </div>
   <div class="row">
@@ -384,7 +388,7 @@ if (window.pdfjsLib && pdfjsLib.GlobalWorkerOptions) {
   pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 }
 
-const STORAGE_KEY="school_improvement_autosave_v1";
+const STORAGE_KEY="school_improvement_autosave_v2";
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>(v===""||v==null||isNaN(parseFloat(v)))?null:parseFloat(v);
@@ -415,37 +419,74 @@ let NAF=[
 
 let MASTER=null, approved=false, plan=[], exec=[], MON=[], UP={rep:null,naf:null};
 
-/* ---------- الحفظ التلقائي ---------- */
+/* ---------- الحفظ التلقائي والنسخ الاحتياطي JSON ---------- */
+function gatherAllData(){
+  return {
+    version: "2026.2",
+    fields:{
+      sch:$('sch').value,
+      num:$('num').value,
+      stg:$('stg').value,
+      edu:$('edu').value,
+      stu:$('stu').value,
+      ovr:$('ovr').value,
+      mgr:$('mgr').value,
+      sup:$('sup').value,
+      rec:$('rec').value,
+      per:$('per').value
+    },
+    DOMS,
+    SUB_STDS,
+    STD,
+    NAF,
+    MASTER,
+    approved,
+    plan,
+    exec,
+    MON,
+    fileNames:{
+      rep:UP.rep?UP.rep.name:null,
+      naf:UP.naf?UP.naf.name:null
+    }
+  };
+}
+
+function applyAllData(d){
+  if(!d) return;
+  if(d.fields){
+    $('sch').value=d.fields.sch||"";
+    $('num').value=d.fields.num||"";
+    $('stg').value=d.fields.stg||"";
+    $('edu').value=d.fields.edu||"";
+    $('stu').value=d.fields.stu||"";
+    $('ovr').value=d.fields.ovr||"";
+    $('mgr').value=d.fields.mgr||"";
+    $('sup').value=d.fields.sup||"";
+    $('rec').value=d.fields.rec||"";
+    if(d.fields.per) $('per').value=d.fields.per;
+  }
+  if(Array.isArray(d.DOMS)&&d.DOMS.length) DOMS=d.DOMS;
+  if(Array.isArray(d.SUB_STDS)) SUB_STDS=d.SUB_STDS;
+  if(Array.isArray(d.STD)) STD=d.STD;
+  if(Array.isArray(d.NAF)&&d.NAF.length) NAF=d.NAF;
+  MASTER=d.MASTER??null;
+  $('mast').value=MASTER??"";
+  approved=!!d.approved;
+  plan=Array.isArray(d.plan)?d.plan:[];
+  exec=Array.isArray(d.exec)?d.exec:[];
+  MON=Array.isArray(d.MON)?d.MON:[];
+  if(d.fileNames?.rep) $('sRep').textContent='✓ '+d.fileNames.rep+' (محفوظ)';
+  if(d.fileNames?.naf) $('sNaf').textContent='✓ '+d.fileNames.naf+' (محفوظ)';
+  $('apBtn').textContent=approved?'إلغاء الاعتماد':'اعتماد التحليل';
+  $('apState').innerHTML=approved?'<span class="ok">✓ تم اعتماد التحليل</span>':'<span class="note">يُعتمد التحليل قبل إعداد الخطة</span>';
+  renderAll();
+  if(plan.length) renderPlan();
+  if(MON.length) renderMon();
+}
+
 function saveState(){
   try{
-    const data={
-      fields:{
-        sch:$('sch').value,
-        num:$('num').value,
-        stg:$('stg').value,
-        edu:$('edu').value,
-        stu:$('stu').value,
-        ovr:$('ovr').value,
-        mgr:$('mgr').value,
-        sup:$('sup').value,
-        rec:$('rec').value,
-        per:$('per').value
-      },
-      DOMS,
-      SUB_STDS,
-      STD,
-      NAF,
-      MASTER,
-      approved,
-      plan,
-      exec,
-      MON,
-      fileNames:{
-        rep:UP.rep?UP.rep.name:null,
-        naf:UP.naf?UP.naf.name:null
-      }
-    };
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(gatherAllData()));
     if($('saveBadge')) $('saveBadge').textContent='✓ تم الحفظ تلقائياً';
   }catch(e){}
 }
@@ -454,34 +495,40 @@ function loadState(){
   try{
     const raw=localStorage.getItem(STORAGE_KEY);
     if(!raw) return;
-    const d=JSON.parse(raw);
-    if(d.fields){
-      $('sch').value=d.fields.sch||"";
-      $('num').value=d.fields.num||"";
-      $('stg').value=d.fields.stg||"";
-      $('edu').value=d.fields.edu||"";
-      $('stu').value=d.fields.stu||"";
-      $('ovr').value=d.fields.ovr||"";
-      $('mgr').value=d.fields.mgr||"";
-      $('sup').value=d.fields.sup||"";
-      $('rec').value=d.fields.rec||"";
-      if(d.fields.per) $('per').value=d.fields.per;
-    }
-    if(Array.isArray(d.DOMS)&&d.DOMS.length) DOMS=d.DOMS;
-    if(Array.isArray(d.SUB_STDS)) SUB_STDS=d.SUB_STDS;
-    if(Array.isArray(d.STD)) STD=d.STD;
-    if(Array.isArray(d.NAF)&&d.NAF.length) NAF=d.NAF;
-    MASTER=d.MASTER??null;
-    $('mast').value=MASTER??"";
-    approved=!!d.approved;
-    plan=Array.isArray(d.plan)?d.plan:[];
-    exec=Array.isArray(d.exec)?d.exec:[];
-    MON=Array.isArray(d.MON)?d.MON:[];
-    if(d.fileNames?.rep) $('sRep').textContent='✓ '+d.fileNames.rep+' (محفوظ)';
-    if(d.fileNames?.naf) $('sNaf').textContent='✓ '+d.fileNames.naf+' (محفوظ)';
-    $('apBtn').textContent=approved?'إلغاء الاعتماد':'اعتماد التحليل';
-    $('apState').innerHTML=approved?'<span class="ok">✓ تم اعتماد التحليل</span>':'<span class="note">يُعتمد التحليل قبل إعداد الخطة</span>';
+    applyAllData(JSON.parse(raw));
   }catch(e){}
+}
+
+function exportBackupJSON(){
+  const jsonStr = JSON.stringify(gatherAllData(), null, 2);
+  const blob = new Blob(['﻿'+jsonStr], {type:'application/json;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const schName = ($('sch').value || 'المدرسة').replace(/[\/:*?"<>|]+/g,'-');
+  a.href = url;
+  a.download = `نسخة-احتياطية-${schName}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function importBackupJSON(ev){
+  const f = ev.target.files[0];
+  if(!f) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try{
+      const parsed = JSON.parse(e.target.result);
+      applyAllData(parsed);
+      saveState();
+      $('rev').innerHTML = '<p class="ok">✓ تم استيراد النسخة الاحتياطية بنجاح.</p>';
+    }catch(err){
+      $('rev').innerHTML = '<p class="note" style="color:#b91c1c">تعذّر استيراد ملف JSON: '+esc(err.message)+'</p>';
+    }
+  };
+  reader.readAsText(f, 'utf-8');
+  ev.target.value = '';
 }
 
 function resetStorage(){
@@ -489,37 +536,191 @@ function resetStorage(){
   location.reload();
 }
 
-/* ---------- قواعد الاستخراج ---------- */
+/* ---------- قواعد الاستخراج (تقرير التقويم الذاتي 2026 + بطاقة نافس 2026) ---------- */
+function inferDomainFromCode(code){
+  const prefix = String(code||"").split("-")[0];
+  if(prefix==="1") return "الإدارة المدرسية";
+  if(prefix==="2") return "التعليم والتعلم";
+  if(prefix==="3") return "نواتج التعلم";
+  if(prefix==="4") return "البيئة المدرسية";
+  return "";
+}
+
 function parseInd(t){
-  const found={}, ms=[...t.matchAll(/(\d-\d-\d-\d)/g)];
+  const norm = t.replace(/[‎‏]/g," ");
+  const items = [];
+  const ms = [...norm.matchAll(/(\d-\d-\d-\d)/g)];
   ms.forEach((m,i)=>{
-    const s=m.index+m[0].length, e=i+1<ms.length?ms[i+1].index:s+200;
-    const seg=t.slice(s,Math.min(e,s+200));
-    const v=seg.match(/(\d{1,3}(?:\.\d{1,2})?)\s*%/)||seg.match(/%\s*(\d{1,3}(?:\.\d{1,2})?)/);
-    if(v&&found[m[1]]===undefined&&parseFloat(v[1])<=100) found[m[1]]=parseFloat(v[1]);
+    const code = m[1];
+    const start = m.index + code.length;
+    const end = i+1<ms.length ? ms[i+1].index : Math.min(norm.length, start+480);
+    const seg = norm.slice(start, Math.min(end, start+480));
+    const pctMatch = seg.match(/(\d{1,3}(?:\.\d{1,4})?)\s*%/) || seg.match(/%\s*(\d{1,3}(?:\.\d{1,4})?)/);
+    const val = pctMatch && parseFloat(pctMatch[1])<=100 ? parseFloat(pctMatch[1]) : null;
+
+    let desc = "";
+    if(pctMatch){
+      desc = seg.slice(0, pctMatch.index).replace(/هيئة تقويم التعليم والتدريب/g,"").replace(/\s+/g," ").trim();
+    }
+    if(!desc || desc.length < 6){
+      const afterPct = pctMatch ? seg.slice(pctMatch.index + pctMatch[0].length) : seg;
+      const lvlMatch = afterPct.match(/(التهيئة|الانطلاق|التقدم|التميز)/);
+      if(lvlMatch){
+        const candidate = afterPct.slice(lvlMatch.index + lvlMatch[0].length).split(/تشير النتائج/)[0].replace(/هيئة تقويم التعليم والتدريب/g,"").replace(/\s+/g," ").trim();
+        if(candidate && !/^\d/.test(candidate)) desc = candidate;
+      }
+    }
+    if(!desc){
+      const beforeSeg = norm.slice(Math.max(0, m.index - 140), m.index).split("
+").pop() || "";
+      if(beforeSeg.trim() && !/\d/.test(beforeSeg)) desc = beforeSeg.trim();
+    }
+
+    if(val !== null && !items.some(x=>x.c===code)){
+      items.push({c:code, d:desc, v:val});
+    }
   });
-  const sm=t.match(/(?:متوسطة|ابتدائية|ثانوية)\s+[^\s\n]+(?:\s+[^\s\n\d]+){0,3}/);
+
+  // استخراج درجات المجالات من تقرير التقويم الذاتي (2026)
+  const domMap = {"الإدارة المدرسية":null,"التعليم والتعلم":null,"نواتج التعلم":null,"البيئة المدرسية":null};
+  const page1 = norm.split("الصفحة 2")[0] || norm.slice(0, 2200);
+  const pctList = [...page1.matchAll(/(\d{1,3}(?:\.\d{1,2})?)\s*%/g)].map(x=>parseFloat(x[1]));
+  Object.keys(domMap).forEach(dName=>{
+    const idx = norm.indexOf(dName);
+    if(idx >= 0){
+      const near = norm.slice(Math.max(0, idx-120), Math.min(norm.length, idx+140));
+      const pm = near.match(/(\d{1,3}(?:\.\d{1,2})?)\s*%/);
+      if(pm) domMap[dName] = parseFloat(pm[1]);
+    }
+  });
+  const dNamesArr = Object.keys(domMap);
+  if(dNamesArr.every(k=>domMap[k]===null) && pctList.length >= 5){
+    const cand = pctList.slice(1, 5);
+    cand.forEach((v,idx)=>{ if(dNamesArr[idx]) domMap[dNamesArr[idx]] = v; });
+  }
+
+  // استخراج المعايير الفرعية من الصفحة الثانية في التقرير الذاتي (2026)
+  const subStandards = [];
+  const knownSubStds = [
+    {n:"التخطيط", d:"الإدارة المدرسية"},
+    {n:"قيادة العملية التعليمية", d:"الإدارة المدرسية"},
+    {n:"المجتمع المدرسي", d:"الإدارة المدرسية"},
+    {n:"التطوير المؤسسي", d:"الإدارة المدرسية"},
+    {n:"حقوق المتعلم وحمايته", d:"الإدارة المدرسية"},
+    {n:"بناء خبرات التعلم", d:"التعليم والتعلم"},
+    {n:"تقويم التعلم", d:"التعليم والتعلم"},
+    {n:"التحصيل التعليمي", d:"نواتج التعلم"},
+    {n:"التطور الشخصي والصحي والاجتماعي", d:"نواتج التعلم"},
+    {n:"المبنى المدرسي", d:"البيئة المدرسية"},
+    {n:"الأمن والسلامة", d:"البيئة المدرسية"}
+  ];
+  const page2Sec = norm.includes("أداء المدرسة وفق المعايير")
+    ? norm.slice(norm.indexOf("أداء المدرسة وفق المعايير"), norm.indexOf("أداء المدرسة وفق المؤشرات") > norm.indexOf("أداء المدرسة وفق المعايير") ? norm.indexOf("أداء المدرسة وفق المؤشرات") : norm.indexOf("أداء المدرسة وفق المعايير") + 1500)
+    : "";
+  if(page2Sec){
+    const p2Pcts = [...page2Sec.matchAll(/(\d{1,3}(?:\.\d{1,2})?)\s*%/g)].map(x=>parseFloat(x[1]));
+    knownSubStds.forEach((sObj, idx)=>{
+      const pos = page2Sec.indexOf(sObj.n);
+      let val = null;
+      if(pos >= 0){
+        const localSeg = page2Sec.slice(Math.max(0, pos-80), Math.min(page2Sec.length, pos+100));
+        const mPct = localSeg.match(/(\d{1,3}(?:\.\d{1,2})?)\s*%/);
+        if(mPct) val = parseFloat(mPct[1]);
+      }
+      if(val === null && p2Pcts[idx] !== undefined){
+        val = p2Pcts[idx];
+      }
+      if(val !== null){
+        subStandards.push({d:sObj.d, n:sObj.n, v:val});
+      }
+    });
+  }
+
+  const sm = norm.match(/(?:متوسطة|ابتدائية|ثانوية)\s+[^
+]+?(?=\s+(?:الرقم الوزاري|إدارة التعليم|السلطة|الجنس|$))/);
+  const numMatch = norm.match(/S-\s*\d{4,6}/) || norm.match(/الرقم الوزاري[^\d]*(\d{4,6})/);
+  const numClean = numMatch ? (numMatch[0].startsWith("S") ? numMatch[0].replace(/\s+/g,"") : "S-"+numMatch[1]) : null;
+  const stuMatch = norm.match(/(?:عدد الطلبة الإجمالي|عدد الطلاب)[^\d]{0,40}(\d{1,4})/);
+  const ovrMatch = norm.match(/الأداء العام للمدرسة[^\d]{0,60}(\d{1,3}(?:\.\d{1,2})?)\s*%/) || norm.match(/(?:الأداء العام|متوسط الأداء)[^\d]{0,40}(\d{1,3}(?:\.\d{1,2})?)\s*%/);
+  const stageMatch = norm.match(/(المرحلة (?:الابتدائية|المتوسطة|الثانوية))/);
+  const genderMatch = norm.match(/(بنين|بنات)/);
+  const eduMatch = norm.match(/(الإدارة العامة للتعليم بمنطقة [^
+]+|إدارة التعليم[^
+]+)/);
+
   return {
-    codes:found,
-    school:sm?sm[0].trim():null,
-    num:(t.match(/S-\d{4,6}/)||[])[0]||null,
-    stu:(t.match(/عدد الطلاب[^\d]{0,30}(\d{2,4})/)||[])[1]||null,
-    ovr:(t.match(/(?:الأداء العام|متوسط الأداء)[^\d]{0,40}(\d{1,3}(?:\.\d{1,2})?)\s*%/)||[])[1]||null
+    items,
+    domains: domMap,
+    subStandards,
+    school: sm ? sm[0].replace(/\s+/g," ").trim() : null,
+    num: numClean,
+    stu: stuMatch ? stuMatch[1] : null,
+    ovr: ovrMatch ? ovrMatch[1] : null,
+    stage: [stageMatch?stageMatch[1]:"", genderMatch?genderMatch[1]:""].filter(Boolean).join(" - ") || null,
+    edu: eduMatch ? eduMatch[1].replace(/\s+/g," ").trim() : null
   };
 }
 
 function parseNaf(t){
-  const out={};
-  ["القراءة","الرياضيات","العلوم"].forEach(k=>{
-    const r={m:null,p:null}; let idx=-1;
-    while((idx=t.indexOf(k,idx+1))>=0&&(r.m===null||r.p===null)){
-      const seg=t.slice(idx,idx+300);
-      if(r.p===null){const pm=seg.match(/(\d{1,3}(?:\.\d{1,2})?)\s*%/); if(pm) r.p=parseFloat(pm[1]);}
-      if(r.m===null){const mm=seg.match(/\b(\d{2}\.\d{1,2})\b/); if(mm&&+mm[1]>=30&&+mm[1]<=80) r.m=parseFloat(mm[1]);}
+  const norm = t.replace(/[‎‏]/g," ");
+  const out = {
+    "القراءة": {m:null, p:null},
+    "الرياضيات": {m:null, p:null},
+    "العلوم": {m:null, p:null}
+  };
+  let master = null;
+
+  const allThreeIdx = norm.indexOf("المجالات الثلاثة معاً");
+  if(allThreeIdx >= 0){
+    const seg3 = norm.slice(allThreeIdx, allThreeIdx + 140);
+    const m3 = seg3.match(/(\d{1,2}(?:\.\d{1,2})?)\s*%/);
+    if(m3) master = parseFloat(m3[1]);
+  }
+
+  ["الرياضيات","العلوم","القراءة"].forEach(k=>{
+    const secIdx = norm.indexOf("| " + k);
+    const startIdx = secIdx >= 0 ? secIdx : norm.indexOf(k);
+    if(startIdx < 0) return;
+    const nextSec = ["| الرياضيات","| العلوم","| القراءة","نسبة الطلبة الذين اجتازوا الحد الأدنى للإتقان في المجالات الفرعية"]
+      .map(s=>norm.indexOf(s, startIdx + 5))
+      .filter(pos=>pos > startIdx);
+    const endIdx = nextSec.length ? Math.min(...nextSec) : Math.min(norm.length, startIdx + 900);
+    const seg = norm.slice(startIdx, endIdx);
+
+    const mastSection = seg.split("متوسط درجة الطلبة")[0] || seg;
+    const pctMatches = [...mastSection.matchAll(/(\d{1,2}(?:\.\d{1,2})?)\s*%/g)].map(x=>parseFloat(x[1]));
+    if(pctMatches.length){
+      out[k].p = pctMatches[pctMatches.length - 1];
     }
-    out[k]=r;
+
+    const meanSection = seg.includes("متوسط درجة الطلبة") ? seg.slice(seg.indexOf("متوسط درجة الطلبة")) : seg;
+    const nums = [...meanSection.matchAll(/(\d{2}(?:\.\d{1,2})?)/g)]
+      .map(x=>parseFloat(x[1]))
+      .filter(n=>n>=35 && n<=80);
+    if(nums.length){
+      out[k].m = nums[nums.length - 1];
+    }
   });
-  return out;
+
+  const sm = norm.match(/(?:متوسطة|ابتدائية|ثانوية)\s+[^
+]+/);
+  const numMatch = norm.match(/S-\s*\d{4,6}/);
+  const stuMatch = norm.match(/عدد الطلبة الإجمالي[^\d]{0,30}(\d{1,4})/);
+  const stageMatch = norm.match(/(المرحلة (?:الابتدائية|المتوسطة|الثانوية))/);
+  const genderMatch = norm.match(/(بنين|بنات)/);
+  const eduMatch = norm.match(/(الإدارة العامة للتعليم بمنطقة [^
+]+|إدارة التعليم[^
+]+)/);
+
+  return {
+    subjects: out,
+    master,
+    school: sm ? sm[0].replace(/\s+/g," ").trim() : null,
+    num: numMatch ? numMatch[0].replace(/\s+/g,"") : null,
+    stu: stuMatch ? stuMatch[1] : null,
+    stage: [stageMatch?stageMatch[1]:"", genderMatch?genderMatch[1]:""].filter(Boolean).join(" - ") || null,
+    edu: eduMatch ? eduMatch[1].replace(/\s+/g," ").trim() : null
+  };
 }
 
 function rawBox(k){
@@ -537,6 +738,8 @@ function fillSch(){
   if(d.num) $('num').value=d.num;
   if(d.stu) $('stu').value=d.stu;
   if(d.ovr) $('ovr').value=d.ovr+'%';
+  if(d.stage) $('stg').value=d.stage;
+  if(d.edu) $('edu').value=d.edu;
 }
 function bindUp(id,key,sid){
   $(id).onchange=async e=>{
@@ -560,7 +763,8 @@ function pageLines(c){
       s+=it.s;
     });
     return s.normalize('NFKC');
-  }).join('\n');
+  }).join('
+');
 }
 
 async function processUp(key){
@@ -569,17 +773,42 @@ async function processUp(key){
   box.innerHTML='<p class="note">جارٍ قراءة الملف...</p>';
   try{
     const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
-    let t=""; for(let p=1;p<=pdf.numPages;p++){const c=await (await pdf.getPage(p)).getTextContent(); t+=pageLines(c)+'\n';}
+    let t=""; for(let p=1;p<=pdf.numPages;p++){const c=await (await pdf.getPage(p)).getTextContent(); t+=pageLines(c)+'
+';}
     if(!t.trim()){box.innerHTML='<p class="note">لم يُعثر على نص، وقد يكون الملف ممسوحاً ضوئياً.</p>';return;}
     if(key==='naf'){
-      const r=parseNaf(t); NAF.forEach(x=>{x.m=r[x.n].m; x.p=r[x.n].p;});
-      box.innerHTML='<p class="ok">✓ قُرئت بطاقة نافس، راجع القيم في القسم 3.</p>';
+      const r=parseNaf(t);
+      NAF.forEach(x=>{
+        if(r.subjects[x.n]){
+          if(r.subjects[x.n].m !== null) x.m = r.subjects[x.n].m;
+          if(r.subjects[x.n].p !== null) x.p = r.subjects[x.n].p;
+        }
+      });
+      if(r.master !== null){
+        MASTER = r.master;
+        $('mast').value = MASTER;
+      }
+      if(!$('sch').value && r.school) $('sch').value = r.school;
+      if(!$('num').value && r.num) $('num').value = r.num;
+      if(!$('stg').value && r.stage) $('stg').value = r.stage;
+      if(!$('edu').value && r.edu) $('edu').value = r.edu;
+      box.innerHTML='<p class="ok">✓ قُرئت بطاقة نافس (2026)، راجع القيم في القسم 3.</p>';
     } else {
       const r=parseInd(t);
-      STD=Object.entries(r.codes).map(([c,v])=>({c,d:"",v}));
+      STD = r.items.length ? r.items : [];
+      if(r.domains){
+        DOMS.forEach(d=>{
+          if(r.domains[d.n] !== null && r.domains[d.n] !== undefined){
+            d.s = r.domains[d.n];
+          }
+        });
+      }
+      if(Array.isArray(r.subStandards) && r.subStandards.length){
+        SUB_STDS = r.subStandards;
+      }
       window.SCH=r;
       fillSch();
-      box.innerHTML=`<p class="ok">✓ قُرئ التقرير: ${STD.length} مؤشراً. أدخل درجات المجالات في القسم 2.</p>`;
+      box.innerHTML=`<p class="ok">✓ قُرئ تقرير التقويم الذاتي (2026): ${STD.length} مؤشراً و${SUB_STDS.length} معياراً فرعياً و4 مجالات.</p>`;
     }
     renderAll();
     saveState();
@@ -595,10 +824,10 @@ function renderDom(){
 }
 function renderStds(){
   if(!SUB_STDS.length){
-    $('stds').innerHTML='<tr><td colspan="5" class="note">لا توجد معايير فرعية مضافة بعد. اضغط «+ إضافة معيار فرعي» لإدخالها.</td></tr>';
+    $('stds').innerHTML='<tr><td colspan="5" class="note">لا توجد معايير فرعية مضافة بعد. اضغط «+ إضافة معيار فرعي» أو ارفع تقرير التقويم الذاتي.</td></tr>';
     return;
   }
-  $('stds').innerHTML='<tr><th>المجال</th><th>المعيار</th><th>الأداء (٪)</th><th>المستوى</th><th>حذف</th></tr>'+
+  $('stds').innerHTML='<tr><th>المجال</th><th>المعيار الفرعي</th><th>الأداء (٪)</th><th>المستوى</th><th>حذف</th></tr>'+
     SUB_STDS.map((x,i)=>`<tr>
       <td><input value="${esc(x.d)}" placeholder="اسم المجال" oninput="SUB_STDS[${i}].d=this.value;saveState()"></td>
       <td><input value="${esc(x.n)}" placeholder="اسم المعيار الفرعي" oninput="SUB_STDS[${i}].n=this.value;saveState()"></td>
@@ -660,8 +889,30 @@ function renderPlan(){
 }
 function genPlan(){
   plan=[];
-  STD.filter(x=>x.v!=null&&x.v<75).forEach(x=>plan.push({d:"",e:x.d||"",n:`المؤشر ${x.c} (${x.v}%): دون مستوى التقدم`,a:"",m:"",t:"",r:"",p:PR(x.v)}));
-  NAF.filter(x=>x.p!=null&&x.p<40).forEach(x=>plan.push({d:"نواتج التعلم",e:"التحصيل التعليمي",n:`نافس ${x.n}: نسبة الإتقان ${x.p}%`,a:TPL[x.n]||"",m:"",t:"",r:"",p:PN(x.p)}));
+  STD.filter(x=>x.v!=null&&x.v<75).forEach(x=>{
+    const domName = inferDomainFromCode(x.c);
+    const stdDesc = x.d ? x.d : `المؤشر ${x.c}`;
+    plan.push({
+      d: domName,
+      e: stdDesc,
+      n: `المؤشر ${x.c} (${x.v}%): دون مستوى التقدم`,
+      a: "",
+      m: "",
+      t: "",
+      r: "",
+      p: PR(x.v)
+    });
+  });
+  NAF.filter(x=>x.p!=null&&x.p<40).forEach(x=>plan.push({
+    d: "نواتج التعلم",
+    e: "التحصيل التعليمي",
+    n: `نافس ${x.n}: نسبة الإتقان ${x.p}%`,
+    a: TPL[x.n]||"",
+    m: "",
+    t: "",
+    r: "",
+    p: PN(x.p)
+  }));
   if(!plan.length) plan.push({d:"",e:"",n:"لا توجد مؤشرات دون مستوى التقدم، أضف الإجراءات يدوياً",a:"",m:"",t:"",r:"",p:"—"});
   renderPlan();
   saveState();
@@ -727,6 +978,7 @@ function monReportHTML(){
 function buildHTML(part){
   const hd=`<h1 style="color:#1e3a8a;margin-bottom:4px">${esc($('sch').value)}</h1><p style="color:#475569;margin-top:0">الرقم الوزاري: ${esc($('num').value)} · المرحلة: ${esc($('stg').value)} · مدير/ة المدرسة: ${esc($('mgr').value)} · مقدم/ة خدمات دعم التميز: ${esc($('sup').value)}</p>`;
   const an=`<h2>تحليل التقويم</h2><table><tr><th>المجال</th><th>الدرجة</th><th>الأولوية</th></tr>${DOMS.map(d=>`<tr><td>${esc(d.n)}</td><td>${d.s??'—'}</td><td>${PR(d.s)}</td></tr>`).join('')}</table>
+  ${SUB_STDS.length ? `<br><table><tr><th>المجال</th><th>المعيار الفرعي</th><th>الأداء</th></tr>${SUB_STDS.map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(x.n)}</td><td>${x.v??'—'}</td></tr>`).join('')}</table>` : ''}
   <br><table><tr><th>المؤشر</th><th>الوصف</th><th>الأداء</th><th>الأولوية</th></tr>${STD.map(s=>`<tr><td>${esc(s.c)}</td><td>${esc(s.d)}</td><td>${s.v??'—'}</td><td>${PR(s.v)}</td></tr>`).join('')}</table>
   <h2>تحليل نافس</h2><table><tr><th>المجال</th><th>المتوسط</th><th>الإتقان</th><th>الأولوية</th></tr>${NAF.map(x=>`<tr><td>${esc(x.n)}</td><td>${x.m??'—'}</td><td>${x.p??'—'}</td><td>${PN(x.p)}</td></tr>`).join('')}</table>`;
   const pl=`<h2>استمارة (١): إجراءات خطة التحسين</h2><table><tr><th>المجال</th><th>المعيار</th><th>المؤشر ووصف الاحتياج</th><th>إجراءات التحسين</th><th>أساليب وطرق التحسين</th><th>مدة الإنجاز</th><th>التنفيذ والمسؤولية</th><th>الأولوية</th></tr>${plan.map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.e)}</td><td>${esc(r.n)}</td><td>${esc(r.a)}</td><td>${esc(r.m)}</td><td>${esc(r.t)}</td><td>${esc(r.r)}</td><td>${esc(r.p)}</td></tr>`).join('')}</table>`;
