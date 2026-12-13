@@ -228,14 +228,14 @@ tbody tr:nth-child(even){background:#fafcff}
     <strong>تعليمات استخدام القسم الأول:</strong>
     <ol>
       <li>ارفع ملف تقرير التقويم المدرسي الذاتي (PDF) وبطاقة نافس (PDF أو صورة) ليتم استخراج بيانات المدرسة والمجالات والمعايير الفرعية والمؤشرات تلقائياً، أو أدخلها يدوياً في الحقول أدناه.</li>
-      <li>تُحفظ بياناتك تلقائياً في متصفحك (`localStorage`)، ويمكنك أيضاً <strong>«تصدير نسخة JSON»</strong> أو <strong>«استيراد نسخة JSON»</strong> لنقل العمل بين الأجهزة أو حفظ نسخة أرشيفية، أو الضغط على <strong>«مسح بيانات الجلسة»</strong> لبدء مدرسة جديدة.</li>
+      <li>تُحفظ بياناتك تلقائياً في متصفحك (<code>localStorage</code>)، ويمكنك أيضاً <strong>«تصدير نسخة JSON»</strong> أو <strong>«استيراد نسخة JSON»</strong> لنقل العمل بين الأجهزة أو حفظ نسخة أرشيفية، أو الضغط على <strong>«مسح بيانات الجلسة»</strong> لبدء مدرسة جديدة.</li>
       <li>بعد مراجعة البيانات الأساسية، اضغط <strong>«ابدأ التحليل»</strong> للانتقال إلى قسم التحليل والأولويات.</li>
     </ol>
   </div>
   <div class="grid" style="margin-bottom:10px">
-    <label class="drop" for="fRep">📄 ارفع تقرير التقويم المدرسي - الذاتي (PDF)<br><span id="sRep" class="note">لم يُرفع بعد</span></label>
+    <div class="drop" onclick="$('fRep').click()">📄 ارفع تقرير التقويم المدرسي - الذاتي (PDF)<br><span id="sRep" class="note">لم يُرفع بعد</span></div>
     <input type="file" id="fRep" accept="application/pdf,image/*" hidden>
-    <label class="drop" for="fNaf">📊 ارفع بطاقة نافس 2026 (PDF أو صورة)<br><span id="sNaf" class="note">لم يُرفع بعد</span></label>
+    <div class="drop" onclick="$('fNaf').click()">📊 ارفع بطاقة نافس 2026 (PDF أو صورة)<br><span id="sNaf" class="note">لم يُرفع بعد</span></div>
     <input type="file" id="fNaf" accept="application/pdf,image/*" hidden>
   </div>
   <div class="row">
@@ -365,7 +365,7 @@ tbody tr:nth-child(even){background:#fafcff}
     <strong>تعليمات التوصيات والتصدير:</strong>
     <ol>
       <li>اكتب التوصيات والمقترحات الختامية في الحقل المخصص، ثم راجع المعاينة الكاملة أدناه.</li>
-      <li>اختر تصدير التحليل أو الخطة والمتابعة بصيغة Word (`.doc`)، أو استخدم <strong>«طباعة / حفظ PDF»</strong> لحفظ نسخة رسمية للطباعة أو المشاركة.</li>
+      <li>اختر تصدير التحليل أو الخطة والمتابعة بصيغة Word (<code>.doc</code>)، أو استخدم <strong>«طباعة / حفظ PDF»</strong> لحفظ نسخة رسمية للطباعة أو المشاركة.</li>
     </ol>
   </div>
   <label style="display:flex;flex-direction:column;gap:5px;font-weight:600">
@@ -501,10 +501,10 @@ function loadState(){
 
 function exportBackupJSON(){
   const jsonStr = JSON.stringify(gatherAllData(), null, 2);
-  const blob = new Blob(['﻿'+jsonStr], {type:'application/json;charset=utf-8'});
+  const blob = new Blob(['\ufeff'+jsonStr], {type:'application/json;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const schName = ($('sch').value || 'المدرسة').replace(/[\/:*?"<>|]+/g,'-');
+  const schName = ($('sch').value || 'المدرسة').replace(/[\\/:*?"<>|]+/g,'-');
   a.href = url;
   a.download = `نسخة-احتياطية-${schName}.json`;
   document.body.appendChild(a);
@@ -547,7 +547,7 @@ function inferDomainFromCode(code){
 }
 
 function parseInd(t){
-  const norm = t.replace(/[‎‏]/g," ");
+  const norm = t.replace(/[\u200e\u200f]/g," ");
   const items = [];
   const ms = [...norm.matchAll(/(\d-\d-\d-\d)/g)];
   ms.forEach((m,i)=>{
@@ -571,8 +571,7 @@ function parseInd(t){
       }
     }
     if(!desc){
-      const beforeSeg = norm.slice(Math.max(0, m.index - 140), m.index).split("
-").pop() || "";
+      const beforeSeg = norm.slice(Math.max(0, m.index - 140), m.index).split("\n").pop() || "";
       if(beforeSeg.trim() && !/\d/.test(beforeSeg)) desc = beforeSeg.trim();
     }
 
@@ -581,7 +580,6 @@ function parseInd(t){
     }
   });
 
-  // استخراج درجات المجالات من تقرير التقويم الذاتي (2026)
   const domMap = {"الإدارة المدرسية":null,"التعليم والتعلم":null,"نواتج التعلم":null,"البيئة المدرسية":null};
   const page1 = norm.split("الصفحة 2")[0] || norm.slice(0, 2200);
   const pctList = [...page1.matchAll(/(\d{1,3}(?:\.\d{1,2})?)\s*%/g)].map(x=>parseFloat(x[1]));
@@ -599,7 +597,6 @@ function parseInd(t){
     cand.forEach((v,idx)=>{ if(dNamesArr[idx]) domMap[dNamesArr[idx]] = v; });
   }
 
-  // استخراج المعايير الفرعية من الصفحة الثانية في التقرير الذاتي (2026)
   const subStandards = [];
   const knownSubStds = [
     {n:"التخطيط", d:"الإدارة المدرسية"},
@@ -636,17 +633,14 @@ function parseInd(t){
     });
   }
 
-  const sm = norm.match(/(?:متوسطة|ابتدائية|ثانوية)\s+[^
-]+?(?=\s+(?:الرقم الوزاري|إدارة التعليم|السلطة|الجنس|$))/);
+  const sm = norm.match(/(?:متوسطة|ابتدائية|ثانوية)\s+[^\n]+?(?=\s+(?:الرقم الوزاري|إدارة التعليم|السلطة|الجنس|$))/);
   const numMatch = norm.match(/S-\s*\d{4,6}/) || norm.match(/الرقم الوزاري[^\d]*(\d{4,6})/);
   const numClean = numMatch ? (numMatch[0].startsWith("S") ? numMatch[0].replace(/\s+/g,"") : "S-"+numMatch[1]) : null;
   const stuMatch = norm.match(/(?:عدد الطلبة الإجمالي|عدد الطلاب)[^\d]{0,40}(\d{1,4})/);
   const ovrMatch = norm.match(/الأداء العام للمدرسة[^\d]{0,60}(\d{1,3}(?:\.\d{1,2})?)\s*%/) || norm.match(/(?:الأداء العام|متوسط الأداء)[^\d]{0,40}(\d{1,3}(?:\.\d{1,2})?)\s*%/);
   const stageMatch = norm.match(/(المرحلة (?:الابتدائية|المتوسطة|الثانوية))/);
-  const genderMatch = norm.match(/(بنين|بنات)/);
-  const eduMatch = norm.match(/(الإدارة العامة للتعليم بمنطقة [^
-]+|إدارة التعليم[^
-]+)/);
+  const genderMatch = norm.match(/\b(بنين|بنات)\b/);
+  const eduMatch = norm.match(/(الإدارة العامة للتعليم بمنطقة [^\n]+|إدارة التعليم[^\n]+)/);
 
   return {
     items,
@@ -662,7 +656,7 @@ function parseInd(t){
 }
 
 function parseNaf(t){
-  const norm = t.replace(/[‎‏]/g," ");
+  const norm = t.replace(/[\u200e\u200f]/g," ");
   const out = {
     "القراءة": {m:null, p:null},
     "الرياضيات": {m:null, p:null},
@@ -694,7 +688,7 @@ function parseNaf(t){
     }
 
     const meanSection = seg.includes("متوسط درجة الطلبة") ? seg.slice(seg.indexOf("متوسط درجة الطلبة")) : seg;
-    const nums = [...meanSection.matchAll(/(\d{2}(?:\.\d{1,2})?)/g)]
+    const nums = [...meanSection.matchAll(/\b(\d{2}(?:\.\d{1,2})?)\b/g)]
       .map(x=>parseFloat(x[1]))
       .filter(n=>n>=35 && n<=80);
     if(nums.length){
@@ -702,15 +696,12 @@ function parseNaf(t){
     }
   });
 
-  const sm = norm.match(/(?:متوسطة|ابتدائية|ثانوية)\s+[^
-]+/);
+  const sm = norm.match(/(?:متوسطة|ابتدائية|ثانوية)\s+[^\n]+/);
   const numMatch = norm.match(/S-\s*\d{4,6}/);
   const stuMatch = norm.match(/عدد الطلبة الإجمالي[^\d]{0,30}(\d{1,4})/);
   const stageMatch = norm.match(/(المرحلة (?:الابتدائية|المتوسطة|الثانوية))/);
-  const genderMatch = norm.match(/(بنين|بنات)/);
-  const eduMatch = norm.match(/(الإدارة العامة للتعليم بمنطقة [^
-]+|إدارة التعليم[^
-]+)/);
+  const genderMatch = norm.match(/\b(بنين|بنات)\b/);
+  const eduMatch = norm.match(/(الإدارة العامة للتعليم بمنطقة [^\n]+|إدارة التعليم[^\n]+)/);
 
   return {
     subjects: out,
@@ -742,12 +733,12 @@ function fillSch(){
   if(d.edu) $('edu').value=d.edu;
 }
 function bindUp(id,key,sid){
-  $(id).onchange=async e=>{
+  $(id).addEventListener('change', async e=>{
     const f=e.target.files[0]; if(!f) return;
     UP[key]=f; $(sid).textContent='✓ '+f.name;
     await processUp(key);
     saveState();
-  };
+  });
 }
 bindUp('fRep','rep','sRep');
 bindUp('fNaf','naf','sNaf');
@@ -763,18 +754,17 @@ function pageLines(c){
       s+=it.s;
     });
     return s.normalize('NFKC');
-  }).join('
-');
+  }).join('\n');
 }
 
 async function processUp(key){
   const f=UP[key], box=$('rev');
-  if(f.type.startsWith('image/')){box.innerHTML='<p class="note">الصورة لا تحتوي نصاً قابلاً للقراءة تلقائياً، يمكنك إدخال القيم يدوياً في الأقسام.</p>';return;}
+  if(!f) return;
+  if(f.type && f.type.startsWith('image/')){box.innerHTML='<p class="note">الصورة لا تحتوي نصاً قابلاً للقراءة تلقائياً، يمكنك إدخال القيم يدوياً في الأقسام.</p>';return;}
   box.innerHTML='<p class="note">جارٍ قراءة الملف...</p>';
   try{
     const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
-    let t=""; for(let p=1;p<=pdf.numPages;p++){const c=await (await pdf.getPage(p)).getTextContent(); t+=pageLines(c)+'
-';}
+    let t=""; for(let p=1;p<=pdf.numPages;p++){const c=await (await pdf.getPage(p)).getTextContent(); t+=pageLines(c)+'\n';}
     if(!t.trim()){box.innerHTML='<p class="note">لم يُعثر على نص، وقد يكون الملف ممسوحاً ضوئياً.</p>';return;}
     if(key==='naf'){
       const r=parseNaf(t);
@@ -995,7 +985,7 @@ function buildHTML(part){
 function dl(part){
   const style='<style>body{font-family:Arial,Tahoma,sans-serif;direction:rtl;text-align:right;color:#1e293b}table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12pt}th,td{border:1px solid #94a3b8;padding:6px 8px;text-align:right;vertical-align:top}th{background:#e2e8f0}h2{color:#1e3a8a;margin-top:16px}</style>';
   const html=`<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">${style}</head><body dir="rtl">${buildHTML(part)}</body></html>`;
-  const b=new Blob(['﻿'+html],{type:'application/msword'});
+  const b=new Blob(['\ufeff'+html],{type:'application/msword'});
   const url=URL.createObjectURL(b);
   const a=document.createElement('a');
   a.href=url;
